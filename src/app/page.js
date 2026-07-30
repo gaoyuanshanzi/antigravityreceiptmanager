@@ -124,6 +124,113 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 200);
 }
 
+// Canvas-based image renderer for PNG & JPG export
+async function exportCanvasImages(receiptsWithImages, projectName, format = 'png') {
+  toast('이미지 생성 중...', 'info');
+
+  const loadedImages = await Promise.all(receiptsWithImages.map(r => {
+    return new Promise(resolve => {
+      if (!r.imageData) return resolve({ ...r, imgObj: null });
+      const img = new Image();
+      img.onload = () => resolve({ ...r, imgObj: img });
+      img.onerror = () => resolve({ ...r, imgObj: null });
+      img.src = r.imageData;
+    });
+  }));
+
+  const canvasWidth = 800;
+  const padding = 20;
+
+  let currentY = padding + 50;
+
+  const itemPositions = loadedImages.map(r => {
+    const startY = currentY;
+    let imgH = 0;
+    if (r.imgObj) {
+      const scale = (canvasWidth - padding * 2) / r.imgObj.width;
+      imgH = r.imgObj.height * scale;
+      if (imgH > 600) imgH = 600;
+    }
+    const cardH = 40 + (imgH > 0 ? imgH + 10 : 0) + (r.description ? 30 : 0) + 15;
+    currentY += cardH + 15;
+    return { ...r, startY, cardH, imgH };
+  });
+
+  const totalHeight = Math.max(currentY + padding, 200);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = canvasWidth;
+  canvas.height = totalHeight;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvasWidth, totalHeight);
+
+  // Title
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`🧾 ${projectName} - Receipt Manager`, padding, padding + 30);
+
+  // Items
+  itemPositions.forEach((item, idx) => {
+    const y = item.startY;
+    const w = canvasWidth - padding * 2;
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(padding, y, w, item.cardH);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padding, y, w, item.cardH);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 15px sans-serif';
+    const amountText = `#${idx + 1}  ${item.currency} ${formatNumber(item.amount)}`;
+    ctx.fillText(amountText, padding + 12, y + 26);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '12px sans-serif';
+    const dateText = formatDate(item.created_at);
+    ctx.fillText(dateText, padding + w - 150, y + 26);
+
+    let imgY = y + 40;
+
+    if (item.imgObj) {
+      const scale = Math.min((w - 24) / item.imgObj.width, item.imgH / item.imgObj.height);
+      const drawW = item.imgObj.width * scale;
+      const drawH = item.imgObj.height * scale;
+      const drawX = padding + 12 + (w - 24 - drawW) / 2;
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(padding + 12, imgY, w - 24, item.imgH);
+      ctx.drawImage(item.imgObj, drawX, imgY + (item.imgH - drawH) / 2, drawW, drawH);
+
+      imgY += item.imgH + 10;
+    }
+
+    if (item.description) {
+      ctx.fillStyle = '#334155';
+      ctx.font = 'italic 13px sans-serif';
+      ctx.fillText(`" ${item.description} "`, padding + 12, imgY + 18);
+    }
+  });
+
+  const ext = format === 'jpg' || format === 'jpeg' ? 'jpg' : 'png';
+  const mimeType = ext === 'jpg' ? 'image/jpeg' : 'image/png';
+  const dataUrl = canvas.toDataURL(mimeType, 0.92);
+
+  const byteString = atob(dataUrl.split(',')[1]);
+  const ab = new ArrayBuffer(byteString.length);
+  const ia = new Uint8Array(ab);
+  for (let i = 0; i < byteString.length; i++) {
+    ia[i] = byteString.charCodeAt(i);
+  }
+  const blob = new Blob([ab], { type: mimeType });
+
+  downloadBlob(blob, `${projectName}_images.${ext}`);
+  toast(`${ext.toUpperCase()} 이미지 다운로드 완료!`, 'success');
+}
+
 async function exportReceipts(type, format, receipts, exchangeRates, projectName) {
   if (!receipts || receipts.length === 0) {
     toast('내보낼 영수증이 없습니다', 'error');
@@ -230,6 +337,12 @@ ${(type === 'A' || type === 'C') ? `<h2>영수증 이미지</h2>${imagesHTML}` :
 ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
 </body></html>`;
 
+  // JPG & PNG format handling
+  if (format === 'jpg' || format === 'png') {
+    await exportCanvasImages(receiptsWithImages, projectName, format);
+    return;
+  }
+
   if (format === 'html') {
     const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8;' });
     downloadBlob(blob, `${projectName}_export.html`);
@@ -273,11 +386,9 @@ ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
     downloadBlob(blob, `${projectName}_summary.xls`);
 
     if (type === 'C') {
-      toast('Excel은 표 데이터만 포함됩니다. 이미지는 별도 HTML 파일로 함께 다운로드합니다.', 'info');
-      await new Promise(r => setTimeout(r, 500));
-      const imgHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${projectName} - 영수증 이미지</title><style>body{font-family:sans-serif;margin:24px;color:#0f172a;}h1{font-size:18px;}div{margin-bottom:20px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;}img{width:100%;max-height:500px;object-fit:contain;display:block;background:#0f172a;}p{padding:8px 12px;font-size:13px;margin:0;border-top:1px solid #e2e8f0;background:#fff;}</style></head><body><h1>📷 ${projectName} - 영수증 이미지</h1>${receiptsWithImages.map((r,i)=>`<div><img src="${r.imageData||''}" alt="영수증${i+1}" /><p>#${i+1} | ${r.currency} ${formatNumber(r.amount)} | ${r.description||''} | ${formatDate(r.created_at)}</p></div>`).join('')}</body></html>`;
-      const imgBlob = new Blob([imgHtml], { type: 'text/html;charset=utf-8;' });
-      downloadBlob(imgBlob, `${projectName}_images.html`);
+      toast('Excel 정산표 저장 중... 이미지는 PNG 파일로 함께 다운로드합니다.', 'info');
+      await new Promise(r => setTimeout(r, 600));
+      await exportCanvasImages(receiptsWithImages, projectName, 'png');
     } else {
       toast('Excel 파일 다운로드 완료', 'success');
     }
@@ -877,6 +988,8 @@ export default function Home() {
                   <div className="export-group">
                     <span className="export-group-label">A (이미지)</span>
                     <div className="export-btns">
+                      <button id="export-a-jpg" className="btn btn-secondary btn-xs" onClick={() => exportReceipts('A', 'jpg', receipts, exchangeRates, selectedProject.name)}>JPG</button>
+                      <button id="export-a-png" className="btn btn-secondary btn-xs" onClick={() => exportReceipts('A', 'png', receipts, exchangeRates, selectedProject.name)}>PNG</button>
                       <button id="export-a-pdf" className="btn btn-secondary btn-xs" onClick={() => exportReceipts('A', 'pdf', receipts, exchangeRates, selectedProject.name)}>PDF</button>
                       <button id="export-a-html" className="btn btn-secondary btn-xs" onClick={() => exportReceipts('A', 'html', receipts, exchangeRates, selectedProject.name)}>HTML</button>
                       <button id="export-a-word" className="btn btn-secondary btn-xs" onClick={() => exportReceipts('A', 'word', receipts, exchangeRates, selectedProject.name)}>Word</button>
