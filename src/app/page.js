@@ -1175,15 +1175,26 @@ export default function Home() {
                             <div className="receipt-mini-amount">{formatNumber(r.amount)} {r.currency}</div>
                             <div className="receipt-mini-desc">{r.description || '적요 없음'} · {formatDate(r.created_at)}</div>
                           </div>
-                          <button
-                            id={`del-receipt-${r.id}`}
-                            className="btn btn-danger btn-xs"
-                            onClick={e => { e.stopPropagation(); handleDeleteReceipt(r.id); }}
-                            style={{ flexShrink: 0, padding: 4 }}
-                            title="삭제"
-                          >
-                            <TrashIcon />
-                          </button>
+                          <div style={{ display: 'flex', gap: 4, flexShrink: 0 }} onClick={e => e.stopPropagation()}>
+                            <button
+                              id={`edit-receipt-${r.id}`}
+                              className="btn btn-secondary btn-xs"
+                              onClick={() => handleStartEdit(r)}
+                              style={{ padding: '4px 8px', fontSize: 11, fontWeight: 600 }}
+                              title="수정"
+                            >
+                              수정
+                            </button>
+                            <button
+                              id={`del-receipt-${r.id}`}
+                              className="btn btn-danger btn-xs"
+                              onClick={() => handleDeleteReceipt(r.id)}
+                              style={{ padding: '4px 8px', fontSize: 11, fontWeight: 600 }}
+                              title="제거"
+                            >
+                              제거
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>
