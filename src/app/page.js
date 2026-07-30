@@ -1028,15 +1028,15 @@ export default function Home() {
 
                   {/* Description */}
                   <div className="form-group">
-                    <label className="form-label" htmlFor="description-input" style={{ fontSize: 11 }}>영수증 적요 (메모)</label>
+                    <label className="form-label" htmlFor="description-input" style={{ fontSize: 11, fontWeight: 700 }}>영수증 적요 (메모)</label>
                     <textarea
                       id="description-input"
                       className="form-input"
-                      placeholder="해당 영수증의 적요를 적어 넣으세요 (예: 저녁 식사, 택시비, 기념품 구입...)"
+                      placeholder="해당 영수증의 적요를 상세히 입력하세요 (예: 저녁 식사, 택시비, 기념품 구입...)"
                       value={formDesc}
                       onChange={e => setFormDesc(e.target.value)}
-                      rows={7}
-                      style={{ resize: 'vertical', minHeight: 120 }}
+                      rows={10}
+                      style={{ resize: 'vertical', minHeight: 180 }}
                     />
                   </div>
 
@@ -1203,16 +1203,17 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Bottom view: Currency Grid */}
+            {/* Bottom view: Currency Grid & Detailed Summary */}
             <div className="currency-grid-panel">
               <div className="panel-header">
                 <div className="panel-title">
                   <ChartIcon />
-                  통화별 정산 현황 Grid
+                  통화별 정산 현황 Grid (상세 명세)
                 </div>
+                {receipts.length > 0 && <span className="badge badge-indigo">총 {receipts.length}건 정산</span>}
               </div>
               <div className="currency-grid-scroll">
-                {currencySummary.length === 0 ? (
+                {receipts.length === 0 ? (
                   <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 20 }}>
                     입력된 정산 내역이 없습니다
                   </div>
@@ -1220,17 +1221,36 @@ export default function Home() {
                   <table className="currency-grid-table">
                     <thead>
                       <tr>
-                        <th>통화별</th>
-                        <th style={{ textAlign: 'right' }}>통화 합계</th>
-                        <th style={{ textAlign: 'right' }}>원화 환산 금액</th>
+                        <th style={{ width: 40, textAlign: 'center' }}>No</th>
+                        <th style={{ width: 70 }}>통화</th>
+                        <th style={{ textAlign: 'right', width: 110 }}>금액</th>
+                        <th>적요 (메모)</th>
+                        <th style={{ width: 90, textAlign: 'center' }}>날짜</th>
+                        <th style={{ textAlign: 'right', width: 100 }}>기준환율(KRW)</th>
+                        <th style={{ textAlign: 'right', width: 130 }}>원화환산 금액</th>
                       </tr>
                     </thead>
                     <tbody>
+                      {receipts.map((r, i) => {
+                        const krw = Number(r.amount) * Number(r.exchange_rate);
+                        return (
+                          <tr key={r.id}>
+                            <td style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 11 }}>{i + 1}</td>
+                            <td><b>{r.currency}</b></td>
+                            <td style={{ textAlign: 'right', fontWeight: 600 }}>{formatNumber(r.amount)}</td>
+                            <td style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{r.description || '-'}</td>
+                            <td style={{ textAlign: 'center', fontSize: 11, color: 'var(--text-muted)' }}>{formatDate(r.created_at)}</td>
+                            <td style={{ textAlign: 'right', fontSize: 11, color: 'var(--text-muted)' }}>{Number(r.exchange_rate).toFixed(2)}</td>
+                            <td style={{ textAlign: 'right', color: 'var(--accent-success)', fontWeight: 700 }}>{formatKRW(krw)}</td>
+                          </tr>
+                        );
+                      })}
                       {currencySummary.map(c => (
-                        <tr key={c.currency}>
-                          <td><b>{c.currency}</b> <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>({c.count}건)</span></td>
-                          <td style={{ textAlign: 'right', fontWeight: 600 }}>{formatNumber(c.total)}</td>
-                          <td style={{ textAlign: 'right', color: 'var(--accent-success)', fontWeight: 700 }}>{formatKRW(c.krwTotal)}</td>
+                        <tr key={`sub-${c.currency}`} style={{ background: '#fef9c3', fontWeight: 'bold' }}>
+                          <td colSpan={2} style={{ color: '#854d0e' }}>{c.currency} 소계 ({c.count}건)</td>
+                          <td style={{ textAlign: 'right', color: '#854d0e' }}>{formatNumber(c.total)} {c.currency}</td>
+                          <td colSpan={3}></td>
+                          <td style={{ textAlign: 'right', color: '#047857', fontSize: 13 }}>{formatKRW(c.krwTotal)}</td>
                         </tr>
                       ))}
                     </tbody>
