@@ -424,6 +424,7 @@ export default function Home() {
   const [formAmount, setFormAmount] = useState('');
   const [formDesc, setFormDesc] = useState('');
   const [formSaving, setFormSaving] = useState(false);
+  const [editingReceipt, setEditingReceipt] = useState(null); // null = new, object = editing
 
   const fileInputRef = useRef(null);
   const cameraInputRef = useRef(null);
@@ -600,8 +601,43 @@ export default function Home() {
     setFormCurrency('USD');
     setFormCustomCurrency('');
     setFormDesc('');
+    setEditingReceipt(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
     if (cameraInputRef.current) cameraInputRef.current.value = '';
+  }
+
+  async function handleStartEdit(receipt) {
+    // Load image data first
+    toast('수정 모드 중...', 'info');
+    try {
+      const res = await fetch(`/api/receipts/image?id=${receipt.id}`);
+      const data = await res.json();
+      const imgData = data.success ? data.imageData : null;
+      setImageFile(imgData);
+      setImagePreview(imgData);
+    } catch (e) {
+      setImageFile(null);
+      setImagePreview(null);
+    }
+    // Match currency to dropdown or CUSTOM
+    const knownCodes = ['KRW','USD','JPY','CNY','EUR','GBP','THB','SGD','HKD','AUD','CAD','VND','MYR','PHP','IDR','TWD'];
+    if (knownCodes.includes(receipt.currency)) {
+      setFormCurrency(receipt.currency);
+      setFormCustomCurrency('');
+    } else {
+      setFormCurrency('CUSTOM');
+      setFormCustomCurrency(receipt.currency);
+    }
+    setFormAmount(String(receipt.amount));
+    setFormDesc(receipt.description || '');
+    setEditingReceipt(receipt);
+    setMobileTab('input');
+    toast('수정 모드 활성화 - 내용을 수정하고 저장만 누르세요', 'info');
+  }
+
+  function handleCancelEdit() {
+    resetForm();
+    toast('수정 취소', 'info');
   }
 
   const currentCurrency = formCurrency === 'CUSTOM' ? formCustomCurrency.trim().toUpperCase() : formCurrency;
@@ -618,33 +654,63 @@ export default function Home() {
     if (!currentCurrency) { toast('통화를 선택해주세요', 'error'); return; }
     setFormSaving(true);
     try {
-      const res = await fetch('/api/receipts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          projectId: selectedProject.id,
-          imageData: imageFile,
-          amount: Number(formAmount),
-          currency: currentCurrency,
-          exchangeRate: currentRate,
-          description: formDesc,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setReceipts(r => [...r, data.receipt]);
-        resetForm();
-        toast('영수증 저장 완료! ✅', 'success');
-        setMobileTab('summary');
+      if (editingReceipt) {
+        // UPDATE existing receipt
+        const res = await fetch('/api/receipts', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: editingReceipt.id,
+            imageData: imageFile,
+            amount: Number(formAmount),
+            currency: currentCurrency,
+            exchangeRate: currentRate,
+            description: formDesc,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setReceipts(r => r.map(x => x.id === editingReceipt.id ? data.receipt : x));
+          if (selectedReceipt?.id === editingReceipt.id) {
+            setSelectedReceipt(data.receipt);
+            setSelectedReceiptImage(imageFile);
+          }
+          resetForm();
+          toast('영수증 수정 완료! ✅', 'success');
+          setMobileTab('summary');
+        } else {
+          toast(data.message, 'error');
+        }
       } else {
-        toast(data.message, 'error');
+        // CREATE new receipt
+        const res = await fetch('/api/receipts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: selectedProject.id,
+            imageData: imageFile,
+            amount: Number(formAmount),
+            currency: currentCurrency,
+            exchangeRate: currentRate,
+            description: formDesc,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setReceipts(r => [...r, data.receipt]);
+          resetForm();
+          toast('영수증 저장 완료! ✅', 'success');
+          setMobileTab('summary');
+        } else {
+          toast(data.message, 'error');
+        }
       }
     } catch (e) { toast('저장 실패', 'error'); }
     finally { setFormSaving(false); }
   }
 
   async function handleDeleteReceipt(id) {
-    if (!confirm('이 영수증을 삭제하시겠습니까?')) return;
+    if (!confirm('진짜 제거하실래요?')) return;
     try {
       const res = await fetch('/api/receipts', {
         method: 'DELETE',
@@ -655,9 +721,10 @@ export default function Home() {
       if (data.success) {
         setReceipts(r => r.filter(x => x.id !== id));
         if (selectedReceipt?.id === id) { setSelectedReceipt(null); setSelectedReceiptImage(null); }
-        toast('삭제됨', 'success');
+        if (editingReceipt?.id === id) { resetForm(); }
+        toast('영수증 제거됨', 'success');
       }
-    } catch (e) { toast('삭제 실패', 'error'); }
+    } catch (e) { toast('제거 실패', 'error'); }
   }
 
   const currencySummary = (() => {
@@ -948,9 +1015,9 @@ export default function Home() {
 
                   {/* Exchange rate info */}
                   {currentCurrency && currentCurrency !== 'KRW' && (
-                    <div className="exchange-rate-badge">
+                    <div className="exchange-rate-badge" style={{ fontSize: 11, padding: '5px 10px' }}>
                       <CheckIcon />
-                      1 {currentCurrency} = {ratesLoading ? '환율 로딩 중...' : (currentRate ? formatNumber(currentRate) + ' ₩' : '환율 정보 없음')}
+                      1 {currentCurrency} = {ratesLoading ? '로딩 중...' : (currentRate ? formatNumber(currentRate) + ' ₩' : '없음')}
                       {formAmount && currentRate && (
                         <span style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--accent-primary)' }}>
                           = {formatKRW(Number(formAmount) * currentRate)}
@@ -961,21 +1028,31 @@ export default function Home() {
 
                   {/* Description */}
                   <div className="form-group">
-                    <label className="form-label" htmlFor="description-input">영수증 적요 (메모)</label>
+                    <label className="form-label" htmlFor="description-input" style={{ fontSize: 11 }}>영수증 적요 (메모)</label>
                     <textarea
                       id="description-input"
                       className="form-input"
-                      placeholder="해당 영수증의 적요를 적어 넣으세요 (예: 저녁 식사, 택시비)"
+                      placeholder="해당 영수증의 적요를 적어 넣으세요 (예: 저녁 식사, 택시비, 기념품 구입...)"
                       value={formDesc}
                       onChange={e => setFormDesc(e.target.value)}
-                      rows={3}
+                      rows={7}
+                      style={{ resize: 'vertical', minHeight: 120 }}
                     />
                   </div>
 
-                  {/* Save button */}
-                  <button id="save-receipt-btn" className="btn btn-primary btn-full" onClick={handleSaveReceipt} disabled={formSaving}>
-                    {formSaving ? <div className="spinner" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> : '💾 영수증 저장'}
-                  </button>
+                  {/* Save / Edit buttons */}
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button id="save-receipt-btn" className="btn btn-primary" style={{ flex: 1 }} onClick={handleSaveReceipt} disabled={formSaving}>
+                      {formSaving
+                        ? <div className="spinner" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} />
+                        : editingReceipt ? '✏️ 수정 저장' : '💾 영수증 저장'}
+                    </button>
+                    {editingReceipt && (
+                      <button id="cancel-edit-btn" className="btn btn-secondary" onClick={handleCancelEdit} disabled={formSaving}>
+                        취소
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -1059,6 +1136,25 @@ export default function Home() {
                           )}
                           {selectedReceipt.description && <div className="receipt-card-desc">"{selectedReceipt.description}"</div>}
                           <div className="receipt-card-date">{formatDate(selectedReceipt.created_at)}</div>
+                          {/* 제거 / 수정 버튼 */}
+                          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                            <button
+                              id={`edit-receipt-card-btn`}
+                              className="btn btn-secondary btn-sm"
+                              style={{ flex: 1 }}
+                              onClick={() => handleStartEdit(selectedReceipt)}
+                            >
+                              ✏️ 수정
+                            </button>
+                            <button
+                              id={`del-receipt-card-btn`}
+                              className="btn btn-danger btn-sm"
+                              style={{ flex: 1 }}
+                              onClick={() => handleDeleteReceipt(selectedReceipt.id)}
+                            >
+                              🗑 제거
+                            </button>
+                          </div>
                         </div>
                       </div>
                     )}

@@ -2,6 +2,26 @@ import { query } from '@/lib/db';
 
 export const maxDuration = 30;
 
+export async function PUT(request) {
+  try {
+    const { id, imageData, amount, currency, exchangeRate, description } = await request.json();
+    if (!id) return Response.json({ success: false, message: 'Receipt ID required' }, { status: 400 });
+    const result = await query(
+      `UPDATE receipts
+       SET image_data = $1, amount = $2, currency = $3, exchange_rate = $4, description = $5
+       WHERE id = $6
+       RETURNING id, project_id, amount, currency, exchange_rate, description, created_at`,
+      [imageData, amount, currency, exchangeRate, description || '', id]
+    );
+    if (result.rows.length === 0) {
+      return Response.json({ success: false, message: 'Receipt not found' }, { status: 404 });
+    }
+    return Response.json({ success: true, receipt: result.rows[0] });
+  } catch (error) {
+    return Response.json({ success: false, message: error.message }, { status: 500 });
+  }
+}
+
 
 export async function GET(request) {
   try {
