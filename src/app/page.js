@@ -258,10 +258,20 @@ ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
     rows.push(['총합계(원화)', 'KRW', '', '', '', '', Math.round(grand)]);
 
     const ws = rows.map(r => r.map(v => `<Cell><Data ss:Type="${typeof v === 'number' ? 'Number' : 'String'}">${v}</Data></Cell>`).join('')).map(r => `<Row>${r}</Row>`).join('');
-    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Summary"><Table>${ws}</Table></Worksheet></Workbook>`;
+    const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="정산표"><Table>${ws}</Table></Worksheet></Workbook>`;
     const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
     downloadBlob(blob, `${projectName}_summary.xls`);
-    toast('Excel 파일 다운로드 완료', 'success');
+
+    // Excel cannot embed base64 images - also download images as HTML separately
+    if (type === 'C') {
+      toast('Excel은 표 데이터만 포함됩니다. 이미지는 별도 HTML 파일로 함께 다운로드합니다.', 'info');
+      await new Promise(r => setTimeout(r, 500));
+      const imgHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${projectName} - 영수증 이미지</title><style>body{font-family:sans-serif;margin:24px;}h1{font-size:18px;}div{margin-bottom:20px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;}img{width:100%;max-height:500px;object-fit:contain;display:block;background:#f9fafb;}p{padding:8px 12px;font-size:13px;margin:0;border-top:1px solid #e5e7eb;}</style></head><body><h1>📷 ${projectName} - 영수증 이미지</h1>${receiptsWithImages.map((r,i)=>`<div><img src="${r.imageData||''}" alt="영수증${i+1}" /><p>#${i+1} | ${r.currency} ${formatNumber(r.amount)} | ${r.description||''} | ${formatDate(r.created_at)}</p></div>`).join('')}</body></html>`;
+      const imgBlob = new Blob([imgHtml], { type: 'text/html;charset=utf-8;' });
+      downloadBlob(imgBlob, `${projectName}_images.html`);
+    } else {
+      toast('Excel 파일 다운로드 완료', 'success');
+    }
     return;
   }
 }
@@ -271,8 +281,11 @@ function downloadBlob(blob, filename) {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 200);
 }
 
 // ============ MAIN APP ============
@@ -639,8 +652,9 @@ export default function Home() {
                 <RefreshIcon />
               </button>
             }
-            <button id="logout-btn" className="btn btn-secondary btn-icon" title="로그아웃" onClick={handleLogout}>
+            <button id="logout-btn" className="btn btn-secondary btn-sm" title="로그아웃" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <LogOutIcon />
+              <span style={{ fontSize: 12, fontWeight: 600 }}>로그아웃</span>
             </button>
           </div>
         </div>
