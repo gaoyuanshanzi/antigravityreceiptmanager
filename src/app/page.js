@@ -15,14 +15,13 @@ const PlusIcon = () => <Icon d="M12 4.5v15m7.5-7.5h-15" />;
 const UploadIcon = () => <Icon d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />;
 const CameraIcon = () => <Icon d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />;
 const TrashIcon = () => <Icon d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />;
-const MenuIcon = () => <Icon d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />;
-const CloseIcon = () => <Icon d="M6 18 18 6M6 6l12 12" />;
 const CheckIcon = () => <Icon d="m4.5 12.75 6 6 9-13.5" />;
+const CloseIcon = () => <Icon d="M6 18 18 6M6 6l12 12" />;
 const RefreshIcon = () => <Icon d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />;
-const DownloadIcon = () => <Icon d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />;
 const EyeIcon = () => <Icon d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />;
 const LogOutIcon = () => <Icon d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />;
-const ChevronRight = () => <Icon d="m8.25 4.5 7.5 7.5-7.5 7.5" />;
+const PencilIcon = () => <Icon d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />;
+const ChartIcon = () => <Icon d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />;
 
 // ============ CURRENCY CONFIG ============
 const DEFAULT_CURRENCIES = [
@@ -112,7 +111,19 @@ function ToastContainer() {
   );
 }
 
-// ============ EXPORT FUNCTIONS ============
+// ============ EXPORT UTILITY ============
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 200);
+}
+
 async function exportReceipts(type, format, receipts, exchangeRates, projectName) {
   if (!receipts || receipts.length === 0) {
     toast('내보낼 영수증이 없습니다', 'error');
@@ -125,7 +136,7 @@ async function exportReceipts(type, format, receipts, exchangeRates, projectName
   });
   const currencies = Object.keys(byCurrency);
 
-  // ---- Export B: Grid CSV ----
+  // Export B CSV
   if (type === 'B' && format === 'csv') {
     const rows = [['No', '통화', '금액', '적요', '날짜', '기준환율(KRW)', '원화환산']];
     receipts.forEach((r, i) => {
@@ -146,7 +157,7 @@ async function exportReceipts(type, format, receipts, exchangeRates, projectName
     return;
   }
 
-  // ---- Load images for A and C ----
+  // Load images for A & C
   let receiptsWithImages = receipts;
   if (type === 'A' || type === 'C') {
     receiptsWithImages = await Promise.all(receipts.map(async r => {
@@ -160,10 +171,9 @@ async function exportReceipts(type, format, receipts, exchangeRates, projectName
 
   const grand = receipts.reduce((s, r) => s + Number(r.amount) * Number(r.exchange_rate), 0);
 
-  // ---- Build HTML content ----
   const gridHTML = `
     <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px;font-family:sans-serif;">
-      <thead style="background:#f0f0f0;">
+      <thead style="background:#f1f5f9;">
         <tr>
           <th>No</th><th>통화</th><th>금액</th><th>적요</th><th>날짜</th><th>기준환율(KRW)</th><th>원화환산</th>
         </tr>
@@ -178,7 +188,7 @@ async function exportReceipts(type, format, receipts, exchangeRates, projectName
             <td>${r.description || ''}</td>
             <td>${formatDate(r.created_at)}</td>
             <td style="text-align:right">${Number(r.exchange_rate).toFixed(4)}</td>
-            <td style="text-align:right;color:#16a34a"><b>${formatKRW(krw)}</b></td>
+            <td style="text-align:right;color:#059669"><b>${formatKRW(krw)}</b></td>
           </tr>`;
         }).join('')}
         ${currencies.map(c => {
@@ -188,34 +198,34 @@ async function exportReceipts(type, format, receipts, exchangeRates, projectName
             <td colspan="2">${c} 소계</td>
             <td style="text-align:right">${formatNumber(total)} ${c}</td>
             <td colspan="3"></td>
-            <td style="text-align:right;color:#16a34a">${formatKRW(krwT)}</td>
+            <td style="text-align:right;color:#059669">${formatKRW(krwT)}</td>
           </tr>`;
         }).join('')}
-        <tr style="background:#dcfce7;font-weight:bold;font-size:14px;">
+        <tr style="background:#d1fae5;font-weight:bold;font-size:14px;">
           <td colspan="6" style="text-align:right">총합계 (원화)</td>
-          <td style="text-align:right;color:#15803d">${formatKRW(grand)}</td>
+          <td style="text-align:right;color:#047857">${formatKRW(grand)}</td>
         </tr>
       </tbody>
     </table>
   `;
 
   const imagesHTML = (receiptsWithImages).map((r, i) => `
-    <div style="page-break-inside:avoid;margin-bottom:24px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
-      <div style="background:#f9fafb;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-weight:600;">#${i + 1} ${r.currency} ${formatNumber(r.amount)}</span>
-        <span style="color:#6b7280;font-size:12px;">${formatDate(r.created_at)}</span>
+    <div style="page-break-inside:avoid;margin-bottom:24px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;">
+      <div style="background:#f8fafc;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;">
+        <span style="font-weight:700;">#${i + 1} ${r.currency} ${formatNumber(r.amount)}</span>
+        <span style="color:#64748b;font-size:12px;">${formatDate(r.created_at)}</span>
       </div>
-      ${r.imageData ? `<img src="${r.imageData}" style="width:100%;max-height:400px;object-fit:contain;display:block;background:#f9fafb;" />` : ''}
-      ${r.description ? `<div style="padding:8px 12px;font-size:13px;color:#374151;border-top:1px solid #e5e7eb;">${r.description}</div>` : ''}
+      ${r.imageData ? `<img src="${r.imageData}" style="width:100%;max-height:420px;object-fit:contain;display:block;background:#0f172a;padding:6px;" />` : ''}
+      ${r.description ? `<div style="padding:10px 14px;font-size:13px;color:#334155;border-top:1px solid #e2e8f0;background:#ffffff;">${r.description}</div>` : ''}
     </div>
   `).join('');
 
   const fullHTML = `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8">
-<title>${projectName} - 영수증</title>
-<style>body{font-family:'Malgun Gothic',sans-serif;margin:24px;color:#111;}h1{font-size:20px;margin-bottom:16px;}h2{font-size:16px;margin:24px 0 12px;}@media print{body{margin:0;}}</style>
+<title>${projectName} - Receipt Manager</title>
+<style>body{font-family:'Malgun Gothic',sans-serif;margin:24px;color:#0f172a;background:#fff;}h1{font-size:22px;margin-bottom:16px;}h2{font-size:16px;margin:24px 0 12px;color:#334155;}@media print{body{margin:0;}}</style>
 </head><body>
-<h1>📄 ${projectName}</h1>
+<h1>🧾 ${projectName} - Receipt Manager</h1>
 ${(type === 'A' || type === 'C') ? `<h2>영수증 이미지</h2>${imagesHTML}` : ''}
 ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
 </body></html>`;
@@ -262,11 +272,10 @@ ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
     const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
     downloadBlob(blob, `${projectName}_summary.xls`);
 
-    // Excel cannot embed base64 images - also download images as HTML separately
     if (type === 'C') {
       toast('Excel은 표 데이터만 포함됩니다. 이미지는 별도 HTML 파일로 함께 다운로드합니다.', 'info');
       await new Promise(r => setTimeout(r, 500));
-      const imgHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${projectName} - 영수증 이미지</title><style>body{font-family:sans-serif;margin:24px;}h1{font-size:18px;}div{margin-bottom:20px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;}img{width:100%;max-height:500px;object-fit:contain;display:block;background:#f9fafb;}p{padding:8px 12px;font-size:13px;margin:0;border-top:1px solid #e5e7eb;}</style></head><body><h1>📷 ${projectName} - 영수증 이미지</h1>${receiptsWithImages.map((r,i)=>`<div><img src="${r.imageData||''}" alt="영수증${i+1}" /><p>#${i+1} | ${r.currency} ${formatNumber(r.amount)} | ${r.description||''} | ${formatDate(r.created_at)}</p></div>`).join('')}</body></html>`;
+      const imgHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${projectName} - 영수증 이미지</title><style>body{font-family:sans-serif;margin:24px;color:#0f172a;}h1{font-size:18px;}div{margin-bottom:20px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;}img{width:100%;max-height:500px;object-fit:contain;display:block;background:#0f172a;}p{padding:8px 12px;font-size:13px;margin:0;border-top:1px solid #e2e8f0;background:#fff;}</style></head><body><h1>📷 ${projectName} - 영수증 이미지</h1>${receiptsWithImages.map((r,i)=>`<div><img src="${r.imageData||''}" alt="영수증${i+1}" /><p>#${i+1} | ${r.currency} ${formatNumber(r.amount)} | ${r.description||''} | ${formatDate(r.created_at)}</p></div>`).join('')}</body></html>`;
       const imgBlob = new Blob([imgHtml], { type: 'text/html;charset=utf-8;' });
       downloadBlob(imgBlob, `${projectName}_images.html`);
     } else {
@@ -276,19 +285,7 @@ ${(type === 'B' || type === 'C') ? `<h2>정산 요약</h2>${gridHTML}` : ''}
   }
 }
 
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 200);
-}
-
-// ============ MAIN APP ============
+// ============ MAIN HOME COMPONENT ============
 export default function Home() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -301,8 +298,8 @@ export default function Home() {
   const [selectedReceipt, setSelectedReceipt] = useState(null);
   const [selectedReceiptImage, setSelectedReceiptImage] = useState(null);
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [mobileTab, setMobileTab] = useState('input'); // 'input' | 'summary'
+  // Mobile navigation tab: 'projects' | 'input' | 'summary'
+  const [mobileTab, setMobileTab] = useState('projects');
   const [creatingProject, setCreatingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
 
@@ -333,7 +330,6 @@ export default function Home() {
       const res = await fetch('https://open.er-api.com/v6/latest/KRW');
       const data = await res.json();
       if (data.rates) {
-        // Rates are KRW->other. We need other->KRW = 1/rate
         const krwRates = {};
         Object.entries(data.rates).forEach(([k, v]) => {
           krwRates[k] = v > 0 ? 1 / v : 1;
@@ -355,7 +351,6 @@ export default function Home() {
     }
   }, [isLoggedIn]);
 
-  // Fetch projects
   async function fetchProjects() {
     try {
       const res = await fetch('/api/projects');
@@ -364,7 +359,6 @@ export default function Home() {
     } catch (e) { console.error(e); }
   }
 
-  // Fetch receipts for project
   async function fetchReceipts(projectId) {
     try {
       const res = await fetch(`/api/receipts?projectId=${projectId}`);
@@ -377,7 +371,6 @@ export default function Home() {
     } catch (e) { console.error(e); }
   }
 
-  // Load receipt image
   async function loadReceiptImage(receipt) {
     setSelectedReceipt(receipt);
     setSelectedReceiptImage(null);
@@ -388,7 +381,6 @@ export default function Home() {
     } catch (e) { console.error(e); }
   }
 
-  // Login
   async function handleLogin(e) {
     e.preventDefault();
     setLoginLoading(true);
@@ -413,14 +405,12 @@ export default function Home() {
     }
   }
 
-  // Logout
   function handleLogout() {
     sessionStorage.removeItem('rm_auth');
     setIsLoggedIn(false);
     setLoginForm({ username: '', password: '' });
   }
 
-  // Create project
   async function handleCreateProject() {
     if (!newProjectName.trim()) return;
     try {
@@ -442,16 +432,15 @@ export default function Home() {
     } catch (e) { toast('오류 발생', 'error'); }
   }
 
-  // Select project
   function selectProject(project) {
     setSelectedProject(project);
     setReceipts([]);
     fetchReceipts(project.id);
-    setSidebarOpen(false);
     resetForm();
+    // On mobile, automatically switch to input tab once a project is selected
+    setMobileTab('input');
   }
 
-  // Delete project
   async function handleDeleteProject(e, id) {
     e.stopPropagation();
     if (!confirm('이 프로젝트와 모든 영수증을 삭제하시겠습니까?')) return;
@@ -473,7 +462,6 @@ export default function Home() {
     } catch (e) { toast('삭제 실패', 'error'); }
   }
 
-  // Image upload
   async function handleImageFile(file) {
     if (!file) return;
     toast('이미지 압축 중...', 'info');
@@ -494,7 +482,6 @@ export default function Home() {
     if (file && file.type.startsWith('image/')) handleImageFile(file);
   }
 
-  // Form reset
   function resetForm() {
     setImageFile(null);
     setImagePreview(null);
@@ -506,13 +493,15 @@ export default function Home() {
     if (cameraInputRef.current) cameraInputRef.current.value = '';
   }
 
-  // Get current currency code
   const currentCurrency = formCurrency === 'CUSTOM' ? formCustomCurrency.trim().toUpperCase() : formCurrency;
   const currentRate = exchangeRates[currentCurrency] || 1;
 
-  // Save receipt
   async function handleSaveReceipt() {
-    if (!selectedProject) { toast('프로젝트를 선택해주세요', 'error'); return; }
+    if (!selectedProject) {
+      toast('프로젝트를 선택해주세요', 'error');
+      setMobileTab('projects');
+      return;
+    }
     if (!imageFile) { toast('영수증 이미지를 올려주세요', 'error'); return; }
     if (!formAmount || isNaN(Number(formAmount))) { toast('금액을 올바르게 입력해주세요', 'error'); return; }
     if (!currentCurrency) { toast('통화를 선택해주세요', 'error'); return; }
@@ -543,7 +532,6 @@ export default function Home() {
     finally { setFormSaving(false); }
   }
 
-  // Delete receipt
   async function handleDeleteReceipt(id) {
     if (!confirm('이 영수증을 삭제하시겠습니까?')) return;
     try {
@@ -561,7 +549,6 @@ export default function Home() {
     } catch (e) { toast('삭제 실패', 'error'); }
   }
 
-  // Currency summary grid computation
   const currencySummary = (() => {
     const byCurrency = {};
     receipts.forEach(r => {
@@ -588,8 +575,8 @@ export default function Home() {
               <div className="login-logo-icon">
                 <ReceiptIcon />
               </div>
-              <div className="login-title">영수증 관리</div>
-              <div className="login-subtitle">Receipt Manager Pro</div>
+              <div className="login-title">Receipt Manager</div>
+              <div className="login-subtitle">영수증 및 환율 관리 서비스</div>
             </div>
             <form className="login-form" onSubmit={handleLogin}>
               <div className="form-group">
@@ -620,7 +607,7 @@ export default function Home() {
               </div>
               {loginError && <div className="login-error">{loginError}</div>}
               <button id="login-submit-btn" type="submit" className="btn btn-primary btn-full" disabled={loginLoading}>
-                {loginLoading ? <div className="spinner" /> : '로그인'}
+                {loginLoading ? <div className="spinner" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> : '로그인'}
               </button>
             </form>
           </div>
@@ -636,56 +623,68 @@ export default function Home() {
       <div className="app-layout">
         {/* TOPBAR */}
         <div className="topbar">
-          <button id="hamburger-btn" className="hamburger-btn" onClick={() => setSidebarOpen(o => !o)} aria-label="메뉴">
-            {sidebarOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
           <div className="topbar-brand">
             <div className="topbar-brand-icon"><ReceiptIcon /></div>
             <div>
-              <div className="topbar-title">영수증 관리</div>
+              <div className="topbar-title">Receipt Manager</div>
               <div className="topbar-subtitle">{selectedProject ? selectedProject.name : '프로젝트를 선택하세요'}</div>
             </div>
           </div>
           <div className="topbar-actions">
             {ratesLoading ? <div className="spinner" style={{ width: 16, height: 16 }} /> :
-              <button id="refresh-rates-btn" className="btn btn-secondary btn-icon" title="환율 새로고침" onClick={fetchRates}>
+              <button id="refresh-rates-btn" className="btn btn-secondary btn-xs" title="환율 새로고침" onClick={fetchRates}>
                 <RefreshIcon />
               </button>
             }
-            <button id="logout-btn" className="btn btn-secondary btn-sm" title="로그아웃" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button id="logout-btn" className="btn btn-secondary btn-sm" title="로그아웃" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
               <LogOutIcon />
               <span style={{ fontSize: 12, fontWeight: 600 }}>로그아웃</span>
             </button>
           </div>
         </div>
 
-        {/* Mobile tabs */}
-        <div className="mobile-tabs">
-          <button id="mobile-tab-input" className={`mobile-tab ${mobileTab === 'input' ? 'active' : ''}`} onClick={() => setMobileTab('input')}>
-            ✏️ 입력
+        {/* MOBILE NAVIGATION LINK BUTTONS (가 요구사항 - Receipt Manager 바로 아래 위치) */}
+        <div className="mobile-nav-bar">
+          <button
+            id="mobile-nav-projects"
+            className={`mobile-nav-btn ${mobileTab === 'projects' ? 'active' : ''}`}
+            onClick={() => setMobileTab('projects')}
+          >
+            <FolderIcon />
+            <span>프로젝트 목록</span>
           </button>
-          <button id="mobile-tab-summary" className={`mobile-tab ${mobileTab === 'summary' ? 'active' : ''}`} onClick={() => setMobileTab('summary')}>
-            📊 요약
+          <button
+            id="mobile-nav-input"
+            className={`mobile-nav-btn ${mobileTab === 'input' ? 'active' : ''}`}
+            onClick={() => setMobileTab('input')}
+          >
+            <PencilIcon />
+            <span>영수증 입력</span>
+          </button>
+          <button
+            id="mobile-nav-summary"
+            className={`mobile-nav-btn ${mobileTab === 'summary' ? 'active' : ''}`}
+            onClick={() => setMobileTab('summary')}
+          >
+            <ChartIcon />
+            <span>영수증 목록/정산</span>
           </button>
         </div>
 
-        {/* MAIN */}
+        {/* MAIN PANELS */}
         <div className="main-content">
-          {/* Sidebar overlay */}
-          {sidebarOpen && <div className="sidebar-overlay active" onClick={() => setSidebarOpen(false)} />}
-
-          {/* LEFT SIDEBAR */}
-          <div className={`left-sidebar${sidebarOpen ? ' open' : ''}`}>
+          {/* LEFT PANEL - Project Directory */}
+          <div className={`left-sidebar${mobileTab === 'projects' ? ' mobile-active' : ''}`}>
             <div className="sidebar-header">
-              <div className="sidebar-header-title">프로젝트</div>
+              <div className="sidebar-header-title">프로젝트 디렉토리</div>
               <button id="create-project-btn" className="btn btn-primary btn-full btn-sm" onClick={() => setCreatingProject(true)}>
-                <PlusIcon /> 새 프로젝트
+                <PlusIcon /> 프로젝트 만들기
               </button>
             </div>
             <div className="project-list">
               {projects.length === 0 && (
-                <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 16 }}>
-                  프로젝트가 없습니다
+                <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 20 }}>
+                  생성된 프로젝트가 없습니다.<br />위의 "프로젝트 만들기"를 눌러주세요.
                 </div>
               )}
               {projects.map(p => (
@@ -703,9 +702,7 @@ export default function Home() {
                     title="삭제"
                     id={`del-project-${p.id}`}
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
+                    <TrashIcon />
                   </button>
                 </div>
               ))}
@@ -717,8 +714,8 @@ export default function Home() {
                   <input
                     id="new-project-name-input"
                     className="form-input"
-                    style={{ flex: 1, padding: '9px 12px' }}
-                    placeholder="프로젝트 이름"
+                    style={{ flex: 1, padding: '8px 10px' }}
+                    placeholder="프로젝트 이름 입력"
                     value={newProjectName}
                     onChange={e => setNewProjectName(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') handleCreateProject(); if (e.key === 'Escape') { setCreatingProject(false); setNewProjectName(''); } }}
@@ -735,18 +732,27 @@ export default function Home() {
           <div className={`center-panel${mobileTab === 'input' ? ' mobile-active' : ''}`}>
             <div className="panel-header">
               <div className="panel-title">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" style={{ width: 16, height: 16, color: 'var(--accent-primary)' }}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d={PlusIcon().props.d} />
-                </svg>
+                <PencilIcon />
                 영수증 입력
               </div>
-              {selectedProject && <span className="badge badge-indigo">{selectedProject.name}</span>}
+              {selectedProject ? (
+                <span className="badge badge-indigo">{selectedProject.name}</span>
+              ) : (
+                <button className="btn btn-secondary btn-xs" onClick={() => setMobileTab('projects')}>
+                  프로젝트 선택 필요
+                </button>
+              )}
             </div>
             <div className="panel-body">
               {!selectedProject ? (
                 <div className="empty-state">
                   <FolderIcon />
-                  <div className="empty-state-text">왼쪽에서 프로젝트를 선택하거나<br />새 프로젝트를 만들어주세요</div>
+                  <div className="empty-state-text">
+                    영수증을 입력할 프로젝트를 먼저 선택해 주세요.
+                  </div>
+                  <button className="btn btn-primary btn-sm" onClick={() => setMobileTab('projects')}>
+                    프로젝트 선택하기
+                  </button>
                 </div>
               ) : (
                 <div className="receipt-form">
@@ -760,14 +766,14 @@ export default function Home() {
                       onClick={() => fileInputRef.current?.click()}
                     >
                       <UploadIcon />
-                      <div className="upload-zone-title">영수증 이미지 업로드</div>
-                      <div className="upload-zone-sub">드래그 앤 드롭 또는 클릭하여 파일 선택</div>
+                      <div className="upload-zone-title">영수증 이미지 등록</div>
+                      <div className="upload-zone-sub">카메라로 촬영하거나 사진 파일을 올려주세요</div>
                       <div className="upload-actions">
                         <button id="file-upload-btn" className="btn btn-secondary btn-sm" type="button" onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}>
-                          <UploadIcon /> 파일 선택
+                          <UploadIcon /> 사진 파일
                         </button>
                         <button id="camera-btn" className="btn btn-secondary btn-sm" type="button" onClick={e => { e.stopPropagation(); cameraInputRef.current?.click(); }}>
-                          <CameraIcon /> 카메라
+                          <CameraIcon /> 카메라 촬영
                         </button>
                       </div>
                     </div>
@@ -776,12 +782,11 @@ export default function Home() {
                       <img src={imagePreview} alt="영수증 미리보기" />
                       <div className="image-preview-actions">
                         <button id="change-image-btn" className="btn btn-secondary btn-xs" onClick={() => { setImagePreview(null); setImageFile(null); }}>
-                          변경
+                          다시 선택
                         </button>
                       </div>
                     </div>
                   )}
-                  {/* Hidden file inputs */}
                   <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFileInput} id="hidden-file-input" />
                   <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={handleFileInput} id="hidden-camera-input" />
 
@@ -804,7 +809,7 @@ export default function Home() {
 
                   {formCurrency === 'CUSTOM' && (
                     <div className="form-group">
-                      <label className="form-label">통화 코드 직접 입력 (예: TWD, CHF)</label>
+                      <label className="form-label">통화 종류 수동 입력 (예: TWD, CHF)</label>
                       <input
                         id="custom-currency-input"
                         className="form-input"
@@ -817,7 +822,7 @@ export default function Home() {
                   )}
 
                   <div className="form-group">
-                    <label className="form-label">금액</label>
+                    <label className="form-label">금액 (숫자 수동 입력)</label>
                     <input
                       id="amount-input"
                       className="form-input"
@@ -830,14 +835,14 @@ export default function Home() {
                     />
                   </div>
 
-                  {/* Exchange rate badge */}
+                  {/* Exchange rate info */}
                   {currentCurrency && currentCurrency !== 'KRW' && (
                     <div className="exchange-rate-badge">
                       <CheckIcon />
-                      1 {currentCurrency} = {ratesLoading ? '로딩 중...' : (currentRate ? formatNumber(currentRate) + ' ₩' : '환율 미확인')}
+                      1 {currentCurrency} = {ratesLoading ? '환율 로딩 중...' : (currentRate ? formatNumber(currentRate) + ' ₩' : '환율 정보 없음')}
                       {formAmount && currentRate && (
-                        <span style={{ marginLeft: 8, color: 'var(--accent-primary)' }}>
-                          → {formatKRW(Number(formAmount) * currentRate)}
+                        <span style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--accent-primary)' }}>
+                          = {formatKRW(Number(formAmount) * currentRate)}
                         </span>
                       )}
                     </div>
@@ -845,20 +850,20 @@ export default function Home() {
 
                   {/* Description */}
                   <div className="form-group">
-                    <label className="form-label" htmlFor="description-input">적요 (메모)</label>
+                    <label className="form-label" htmlFor="description-input">영수증 적요 (메모)</label>
                     <textarea
                       id="description-input"
                       className="form-input"
-                      placeholder="예: 점심 식사, 택시비, 기념품..."
+                      placeholder="해당 영수증의 적요를 적어 넣으세요 (예: 저녁 식사, 택시비)"
                       value={formDesc}
                       onChange={e => setFormDesc(e.target.value)}
                       rows={3}
                     />
                   </div>
 
-                  {/* Save */}
+                  {/* Save button */}
                   <button id="save-receipt-btn" className="btn btn-primary btn-full" onClick={handleSaveReceipt} disabled={formSaving}>
-                    {formSaving ? <div className="spinner" /> : '💾 영수증 저장'}
+                    {formSaving ? <div className="spinner" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> : '💾 영수증 저장'}
                   </button>
                 </div>
               )}
@@ -867,7 +872,7 @@ export default function Home() {
             {/* Export section */}
             {selectedProject && receipts.length > 0 && (
               <div className="export-section">
-                <div className="export-title">내보내기</div>
+                <div className="export-title">내보내기 (Export)</div>
                 <div className="export-groups">
                   <div className="export-group">
                     <span className="export-group-label">A (이미지)</span>
@@ -899,36 +904,36 @@ export default function Home() {
             )}
           </div>
 
-          {/* RIGHT PANEL */}
+          {/* RIGHT PANEL - Viewer & Currency Grid */}
           <div className={`right-panel${mobileTab === 'summary' ? ' mobile-active' : ''}`}>
-            {/* Viewer top half */}
+            {/* Top view: Receipt viewer */}
             <div className="receipt-viewer">
               <div className="panel-header">
                 <div className="panel-title">
                   <EyeIcon />
-                  영수증 목록
+                  영수증 목록 및 시각화
                 </div>
                 {receipts.length > 0 && <span className="badge badge-indigo">{receipts.length}건</span>}
               </div>
               <div className="receipt-viewer-body">
                 {!selectedProject ? (
-                  <div className="empty-state" style={{ height: 'auto', padding: 24 }}>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>프로젝트를 선택하세요</div>
+                  <div className="empty-state" style={{ padding: 20 }}>
+                    <div className="empty-state-text">프로젝트를 선택해 주세요</div>
                   </div>
                 ) : receipts.length === 0 ? (
-                  <div className="empty-state" style={{ height: 'auto', padding: 24 }}>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>영수증 없음</div>
+                  <div className="empty-state" style={{ padding: 20 }}>
+                    <div className="empty-state-text">입력된 영수증이 없습니다</div>
                   </div>
                 ) : (
                   <>
-                    {/* Selected receipt viewer */}
+                    {/* Selected receipt card */}
                     {selectedReceipt && (
-                      <div className="receipt-card" style={{ marginBottom: 12 }}>
+                      <div className="receipt-card">
                         {selectedReceiptImage ? (
                           <img src={selectedReceiptImage} className="receipt-card-img" alt="영수증" />
                         ) : (
-                          <div style={{ height: 80, background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <div className="spinner" />
+                          <div style={{ height: 80, background: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div className="spinner" style={{ borderColor: 'rgba(255,255,255,0.2)', borderTopColor: '#fff' }} />
                           </div>
                         )}
                         <div className="receipt-card-body">
@@ -945,7 +950,7 @@ export default function Home() {
                       </div>
                     )}
 
-                    {/* Mini list */}
+                    {/* Receipt mini list */}
                     <div className="receipt-list-mini">
                       {receipts.map(r => (
                         <div
@@ -954,7 +959,7 @@ export default function Home() {
                           className={`receipt-mini-item${selectedReceipt?.id === r.id ? ' selected' : ''}`}
                           onClick={() => loadReceiptImage(r)}
                         >
-                          <div style={{ width: 40, height: 40, background: 'var(--bg-hover)', borderRadius: 6, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>
+                          <div style={{ width: 36, height: 36, background: '#f1f5f9', borderRadius: 6, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>
                             🧾
                           </div>
                           <div className="receipt-mini-info">
@@ -965,11 +970,10 @@ export default function Home() {
                             id={`del-receipt-${r.id}`}
                             className="btn btn-danger btn-xs"
                             onClick={e => { e.stopPropagation(); handleDeleteReceipt(r.id); }}
-                            style={{ flexShrink: 0 }}
+                            style={{ flexShrink: 0, padding: 4 }}
+                            title="삭제"
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-                            </svg>
+                            <TrashIcon />
                           </button>
                         </div>
                       ))}
@@ -979,29 +983,34 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Currency summary grid bottom */}
+            {/* Bottom view: Currency Grid */}
             <div className="currency-grid-panel">
-              <div className="panel-header" style={{ flexShrink: 0 }}>
-                <div className="panel-title">📊 통화별 정산</div>
+              <div className="panel-header">
+                <div className="panel-title">
+                  <ChartIcon />
+                  통화별 정산 현황 Grid
+                </div>
               </div>
               <div className="currency-grid-scroll">
                 {currencySummary.length === 0 ? (
-                  <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 16 }}>데이터 없음</div>
+                  <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 20 }}>
+                    입력된 정산 내역이 없습니다
+                  </div>
                 ) : (
                   <table className="currency-grid-table">
                     <thead>
                       <tr>
-                        <th>통화</th>
-                        <th style={{ textAlign: 'right' }}>합계</th>
-                        <th style={{ textAlign: 'right' }}>원화 환산</th>
+                        <th>통화별</th>
+                        <th style={{ textAlign: 'right' }}>통화 합계</th>
+                        <th style={{ textAlign: 'right' }}>원화 환산 금액</th>
                       </tr>
                     </thead>
                     <tbody>
                       {currencySummary.map(c => (
                         <tr key={c.currency}>
                           <td><b>{c.currency}</b> <span style={{ color: 'var(--text-muted)', fontSize: 10 }}>({c.count}건)</span></td>
-                          <td style={{ textAlign: 'right' }}>{formatNumber(c.total)}</td>
-                          <td style={{ textAlign: 'right', color: 'var(--accent-success)' }}>{formatKRW(c.krwTotal)}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 600 }}>{formatNumber(c.total)}</td>
+                          <td style={{ textAlign: 'right', color: 'var(--accent-success)', fontWeight: 700 }}>{formatKRW(c.krwTotal)}</td>
                         </tr>
                       ))}
                     </tbody>
