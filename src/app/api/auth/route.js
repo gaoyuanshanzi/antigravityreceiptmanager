@@ -1,12 +1,12 @@
-import { query } from '@/lib/db';
+// Fixed admin credentials - single admin system
+const ADMIN_USERNAME = 'admin';
+const ADMIN_PASSWORD = '123jesus';
 
 export async function POST(request) {
   try {
     const { username, password } = await request.json();
-    const adminUser = process.env.ADMIN_USERNAME || 'admin';
-    const adminPass = process.env.ADMIN_PASSWORD || '123jesus';
 
-    if (username === adminUser && password === adminPass) {
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
       return Response.json({ success: true, message: 'Login successful' });
     } else {
       return Response.json({ success: false, message: 'Invalid credentials' }, { status: 401 });
