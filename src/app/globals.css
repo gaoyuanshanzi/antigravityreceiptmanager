@@ -805,13 +805,14 @@ textarea.form-input {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--bg-secondary);
+  background: #f1f5f9;
 }
 
 .currency-grid-scroll {
   flex: 1;
   overflow: auto;
   padding: 12px;
+  background: #f1f5f9;
 }
 
 .currency-grid-table {
@@ -828,16 +829,17 @@ textarea.form-input {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 1.5px solid var(--border-color);
+  border-bottom: 1.5px solid #cbd5e1;
   white-space: nowrap;
-  background: var(--bg-primary);
+  background: #e2e8f0;
 }
 
 .currency-grid-table td {
   padding: 8px 10px;
   color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid #e2e8f0;
   white-space: nowrap;
+  background: #ffffff;
 }
 
 .currency-grid-table tr:last-child td {
@@ -846,8 +848,8 @@ textarea.form-input {
 
 .grand-total {
   padding: 12px 16px;
-  border-top: 1.5px solid var(--border-color);
-  background: #f8fafc;
+  border-top: 1.5px solid #cbd5e1;
+  background: #e2e8f0;
 }
 
 .grand-total-label {
