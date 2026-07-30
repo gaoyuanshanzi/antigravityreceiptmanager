@@ -554,7 +554,7 @@ export default function Home() {
 
   async function handleDeleteProject(e, id) {
     e.stopPropagation();
-    if (!confirm('이 프로젝트와 모든 영수증을 삭제하시겠습니까?')) return;
+    if (!confirm('진짜 제거하실래요?\n\n프로젝트와 모든 영수증 이미지 데이터가 Neon DB에서 완전히 삭제됩니다.')) return;
     try {
       const res = await fetch('/api/projects', {
         method: 'DELETE',
@@ -806,14 +806,14 @@ export default function Home() {
                   onClick={() => selectProject(p)}
                 >
                   <div className="project-item-icon"><FolderIcon /></div>
-                  <span className="project-item-name">{p.name}</span>
+                  <div className="project-item-name">{p.name}</div>
                   <button
-                    className="project-item-del"
+                    className="btn btn-danger btn-xs"
                     onClick={e => handleDeleteProject(e, p.id)}
-                    title="삭제"
                     id={`del-project-${p.id}`}
+                    style={{ flexShrink: 0, padding: '4px 10px', fontSize: 11, fontWeight: 700 }}
                   >
-                    <TrashIcon />
+                    제거
                   </button>
                 </div>
               ))}
